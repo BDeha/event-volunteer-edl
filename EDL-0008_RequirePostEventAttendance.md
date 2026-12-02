@@ -1,10 +1,13 @@
-# Engineering Decision Log (EDL): Require POST Requests and CSRF Protection for Event Attendance Actions
+# EDL-0008: Require POST Requests and CSRF Protection for Event Attendance Actions
 
+- **Status:** Under Review
 - **Date:** November 22, 2026
-- **Authors:** Benny-Hardy Deha & Gabriel Nuzzo
-- **Status:** Accepted / Implemented
-- **Related Issue:** [Issue #55: Require POST requests for event attendance actions (Join / Cancel Attendance)](https://github.com/Community-TOS-Projects/event-volunteer-hub/issues/55)
-- **Branch:** `fix/issue-55-attendance-post`
+- **Decision owner(s):** Benny-Hardy Deha & Gabriel Nuzzo
+- **Related repository, issue, or pull request:**
+  - Application repository: [Community-TOS-Projects/event-volunteer-hub](https://github.com/Community-TOS-Projects/event-volunteer-hub)
+  - Issue: [Issue #55: Require POST requests for event attendance actions (Join / Cancel Attendance)](https://github.com/Community-TOS-Projects/event-volunteer-hub/issues/55)
+  - Pull Request: [PR #60: Require POST requests for event attendance actions (#55)](https://github.com/Community-TOS-Projects/event-volunteer-hub/pull/60)
+- **Related EDL entries:** [EDL-0003](EDL-0003_FixCustomUser.md)
 
 ---
 
@@ -30,6 +33,15 @@ In `meethub/events/templates/events/detail.html`, the "Join Event" and "Cancel A
 
 ---
 
-## Consequences
-- **Positive:** Prevents accidental or unauthorized attendance mutations via `GET` requests, enforces CSRF token validation on all attendance state transitions, and provides full automated test coverage in `AttendEventTestView`.
-- **Follow-Up Work:** Legacy test classes in `meethub/events/tests/test_views.py` (such as `EventListViewTest` and `EventDetailViewTest`) still reference `auth.User` instead of `accounts.Account` and should be updated in a dedicated test-suite cleanup issue.
+## Validation or Evidence
+- **Automated View & CSRF Tests:** Executed `python manage.py test meethub\events\tests -k AttendEventTestView` (`Ran 8 tests in 19.275s — OK`), verifying that:
+  - Authenticated `GET` requests to `attend_event` and `not_attend_event` return `405 Method Not Allowed` without mutating `event.attendees`.
+  - `POST` requests without a valid CSRF token (`Client(enforce_csrf_checks=True)`) return `403 Forbidden`.
+  - Authenticated `POST` requests with valid CSRF tokens add or remove the user from `event.attendees` and redirect (`302`) to `events:event-detail`.
+  - Rendered HTML on `events:event-detail` contains `<form method="post">` elements with hidden `csrfmiddlewaretoken` inputs.
+- **Manual Browser & DOM Verification:** Verified on the local development server (`http://127.0.0.1:8000/`) that:
+  - Browser DevTools confirms "Join Event" and "Cancel Attendance" render inside `<form method="post">` blocks with `csrfmiddlewaretoken` inputs rather than `<a>` tags.
+  - Submitting both forms updates attendance in the database while preserving the full-width Bootstrap button layout (`btn-lg w-100 mb-3`).
+  - Navigating directly to `/events/events/<id>/attend/` via the browser address bar (`GET`) returns `HTTP 405 Method Not Allowed` without changing attendance state.
+
+---
