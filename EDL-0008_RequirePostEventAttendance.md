@@ -33,7 +33,7 @@ In `meethub/events/templates/events/detail.html`, the "Join Event" and "Cancel A
 
 ---
 
-## Validation or Evidence
+## Validation / Evidence
 - **Automated View & CSRF Tests:** Executed `python manage.py test meethub\events\tests -k AttendEventTestView` (`Ran 8 tests in 19.275s — OK`), verifying that:
   - Authenticated `GET` requests to `attend_event` and `not_attend_event` return `405 Method Not Allowed` without mutating `event.attendees`.
   - `POST` requests without a valid CSRF token (`Client(enforce_csrf_checks=True)`) return `403 Forbidden`.
