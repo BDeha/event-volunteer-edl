@@ -3,7 +3,7 @@
 - **Status:** Under Review
 - **Date:** November 22, 2026
 - **Decision owner(s):** Benny-Hardy Deha & Gabriel Nuzzo
-- **Related repository, issue, or pull request:**
+- **Related repository, issue, and pull request:**
   - Application repository: [Community-TOS-Projects/event-volunteer-hub](https://github.com/Community-TOS-Projects/event-volunteer-hub)
   - Issue: [Issue #55: Require POST requests for event attendance actions (Join / Cancel Attendance)](https://github.com/Community-TOS-Projects/event-volunteer-hub/issues/55)
   - Pull Request: [PR #60: Require POST requests for event attendance actions (#55)](https://github.com/Community-TOS-Projects/event-volunteer-hub/pull/60)
