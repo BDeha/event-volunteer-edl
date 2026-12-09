@@ -1,4 +1,4 @@
-# EDL-0008: Require POST Requests and CSRF Protection for Event Attendance Actions
+# EDL-0009: Require POST Requests and CSRF Protection for Event Attendance Actions
 
 - **Status:** Under Review
 - **Date:** November 22, 2026
