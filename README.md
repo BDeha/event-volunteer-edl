@@ -96,7 +96,7 @@ If a substantive decision changes, create a new EDL and reference or supersede t
 | [EDL-0005](EDL-0005_Localhost.md) | Enable Localhost Access for Local Development | Accepted |
 | [EDL-0006](EDL-0006_EstablishProjectIdentity.md) | Establish Event Volunteer Hub Project Identity and Licensing | Accepted |
 | [EDL-0007](EDL-0007_AdoptProposal_v2.0.md) | Adopt Proposal v2.0 | Accepted |
-| [EDL-0008](EDL-0008_RequirePostEventAttendance.md) | Require POST Requests and CSRF Protection for Event Attendance Actions | Under Review |
+| [EDL-0009](EDL-0009_RequirePostEventAttendance.md) | Require POST Requests and CSRF Protection for Event Attendance Actions | Under Review |
 
 ## Related Repository
 
