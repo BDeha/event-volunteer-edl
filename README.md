@@ -97,11 +97,17 @@ If a substantive decision changes, create a new EDL and reference or supersede t
 | [EDL-0006](EDL-0006_EstablishProjectIdentity.md) | Establish Event Volunteer Hub Project Identity and Licensing | Accepted |
 | [EDL-0007](EDL-0007_AdoptProposal_v2.0.md) | Adopt Proposal v2.0 as the Event Volunteer Hub Project Direction | Accepted | 
 
-### Data Model and Scheduling 
+### Data Model and Scheduling
 
-| EDL | Decision | Status | 
-|---|---|---| 
-| [EDL-0008](EDL-0008_RelationalDatabaseModels.md) | Expand the Relational Data Model for Scheduling and Attendance | Under review | 
+| EDL | Decision | Status |
+|---|---|---|
+| [EDL-0008](EDL-0008_RelationalDatabaseModels.md) | Expand the Relational Data Model for Scheduling and Attendance | Accepted |
+
+### Setup and Initial Data
+
+| EDL | Decision | Status |
+|---|---|---|
+| [EDL-0012](EDL-0012_SeedDefaultEventCategories.md) | Seed Default Event Categories During Database Migration | Accepted |
 
 ## Related Repository
 
