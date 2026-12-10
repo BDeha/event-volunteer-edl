@@ -101,7 +101,7 @@ If a substantive decision changes, create a new EDL and reference or supersede t
 
 | EDL | Decision | Status | 
 |---|---|---| 
-| [EDL-0008](EDL-0008_RelationalDataModel.md) | Expand the Relational Data Model for Scheduling and Attendance | Under review | 
+| [EDL-0008](EDL-0008_RelationalDatabaseModels.md) | Expand the Relational Data Model for Scheduling and Attendance | Under review | 
 
 ## Related Repository
 
