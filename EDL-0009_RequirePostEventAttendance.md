@@ -27,21 +27,27 @@ In `meethub/events/templates/events/detail.html`, the "Join Event" and "Cancel A
 - **Decision:** Wrap the "Join Event" and "Cancel Attendance" buttons in `<form method="post" action="{% url ... %}">` blocks containing `{% csrf_token %}` and `<button type="submit">` elements preserving the original Bootstrap classes (`btn-lg w-100 mb-3`), without adding `d-inline`.
 - **Rationale:** Both controls already span full width (`w-100 mb-3`) inside a `col-md-4` container, so keeping `<form>` as a standard block element preserves the exact UI layout while satisfying Django's `CsrfViewMiddleware`.
 
-### 3. Scope Automated Test Updates Exclusively to `AttendEventTestView` Using `get_user_model()` (`meethub/events/tests/test_views.py`)
-- **Decision:** Update `AttendEventTestView` to authenticate with the project's custom `accounts.Account` model (`email`-based login via `get_user_model()`) and add tests covering `405` rejection on `GET`, `403` rejection without a CSRF token (`Client(enforce_csrf_checks=True)`), `POST` attendance removal, and `csrfmiddlewaretoken` rendering. Leave unrelated legacy test classes in `test_views.py` that still reference `auth.User` untouched.
-- **Rationale:** Isolating test modifications to `AttendEventTestView` keeps the pull request bounded and focused on Issue #55, while documenting the legacy `auth.User` vs. `accounts.Account` mismatch across unrelated test classes as separate follow-up work.
+### 3. Scope Automated Test Updates to `AttendEventTestView` Using `get_user_model()` (`meethub/events/tests/test_views.py`)
+- **Decision:** Update `AttendEventTestView` to authenticate with the project's custom `accounts.Account` model (`email`-based login via `get_user_model()`) and add regression tests covering `405` rejection on `GET`, `403` rejection without a CSRF token (`Client(enforce_csrf_checks=True)`) for both `attend_event` and `not_attend_event`, `POST` attendance removal, and specific attendance form `action` URL + `csrfmiddlewaretoken` rendering on `detail.html`.
+- **Rationale:** Focusing test additions on `AttendEventTestView` verifies all HTTP method, CSRF, and form-action behaviors introduced by Issue #55 while integrating cleanly with the `accounts.Account` test fixes merged from `upstream/main` (PR #29).
 
 ---
 
 ## Validation / Evidence
-- **Automated View & CSRF Tests:** Executed `python manage.py test meethub\events\tests -k AttendEventTestView` (`Ran 8 tests in 19.275s — OK`), verifying that:
+- **Automated View & CSRF Tests:** After syncing `fix/issue-55-attendance-post` with `upstream/main`, executed `python manage.py test meethub\events\tests` (`Ran 116 tests in 157.093s — OK`, including `9/9` tests passing in `AttendEventTestView`), verifying that:
   - Authenticated `GET` requests to `attend_event` and `not_attend_event` return `405 Method Not Allowed` without mutating `event.attendees`.
-  - `POST` requests without a valid CSRF token (`Client(enforce_csrf_checks=True)`) return `403 Forbidden`.
+  - `POST` requests without a valid CSRF token (`Client(enforce_csrf_checks=True)`) return `403 Forbidden` for both `attend_event` ("Join Event") and `not_attend_event` ("Cancel Attendance").
   - Authenticated `POST` requests with valid CSRF tokens add or remove the user from `event.attendees` and redirect (`302`) to `events:event-detail`.
-  - Rendered HTML on `events:event-detail` contains `<form method="post">` elements with hidden `csrfmiddlewaretoken` inputs.
-- **Manual Browser & DOM Verification:** Verified on the local development server (`http://127.0.0.1:8000/`) that:
+  - Rendered HTML on `events:event-detail` contains `<form method="post">` elements targeting the specific `events:attend_event` and `events:not_attend_event` action URLs with hidden `csrfmiddlewaretoken` inputs.
+- **Manual Browser & DOM Verification:** Re-verified on the local development server (`http://127.0.0.1:8000/`) after resolving merge conflicts with `upstream/main` that:
   - Browser DevTools confirms "Join Event" and "Cancel Attendance" render inside `<form method="post">` blocks with `csrfmiddlewaretoken` inputs rather than `<a>` tags.
   - Submitting both forms updates attendance in the database while preserving the full-width Bootstrap button layout (`btn-lg w-100 mb-3`).
   - Navigating directly to `/events/events/<id>/attend/` via the browser address bar (`GET`) returns `HTTP 405 Method Not Allowed` without changing attendance state.
 
 ---
+
+## Consequences
+- **Positive:** Prevents accidental or unauthorized attendance mutations via `GET` requests, enforces CSRF token validation on all attendance state transitions, and adds automated regression tests in `AttendEventTestView` covering `GET` rejection (`405`), missing-CSRF rejection (`403`) for both join and cancel actions, `POST` attendance updates, and specific attendance form rendering.
+
+## Follow-Up Work
+- Legacy `auth.User` references in `meethub/events/tests/test_views.py` were resolved upon syncing with `upstream/main` ([PR #29](https://github.com/Community-TOS-Projects/event-volunteer-hub/pull/29)), and all `116` tests in `meethub/events/tests` now pass; no additional follow-up test changes are required for Issue #55.
