@@ -47,7 +47,8 @@ In `meethub/events/templates/events/detail.html`, the "Join Event" and "Cancel A
 ---
 
 ## Consequences
-- **Positive:** Prevents accidental or unauthorized attendance mutations via `GET` requests, enforces CSRF token validation on all attendance state transitions, and adds automated regression tests in `AttendEventTestView` covering `GET` rejection (`405`), missing-CSRF rejection (`403`) for both join and cancel actions, `POST` attendance updates, and specific attendance form rendering.
+- **Completed on PR Branch (`fix/issue-55-attendance-post`, [PR #60](https://github.com/Community-TOS-Projects/event-volunteer-hub/pull/60)):** Implements `@require_POST` and CSRF-protected `<form method="post">` controls for `attend_event` and `not_attend_event`, alongside automated regression tests (`116/116` passing in `meethub/events/tests`) and local browser verification.
+- **Current `main` Branch State:** Because [PR #60](https://github.com/Community-TOS-Projects/event-volunteer-hub/pull/60) is currently open and awaiting merge, `Community-TOS-Projects/event-volunteer-hub:main` still serves the legacy `GET`-based attendance links until PR #60 is integrated.
 
 ## Follow-Up Work
-- Legacy `auth.User` references in `meethub/events/tests/test_views.py` were resolved upon syncing with `upstream/main` ([PR #29](https://github.com/Community-TOS-Projects/event-volunteer-hub/pull/29)), and all `116` tests in `meethub/events/tests` now pass; no additional follow-up test changes are required for Issue #55.
+- **Merge Application [PR #60](https://github.com/Community-TOS-Projects/event-volunteer-hub/pull/60):** Integrate `fix/issue-55-attendance-post` into `Community-TOS-Projects/event-volunteer-hub:main`, verify the merged behavior on `main`, and update this EDL's status from `Under Review` to `Accepted` once merged. (Legacy `auth.User` references in `meethub/events/tests/test_views.py` were already resolved when syncing the PR branch with `upstream/main` from [PR #29](https://github.com/Community-TOS-Projects/event-volunteer-hub/pull/29).)
